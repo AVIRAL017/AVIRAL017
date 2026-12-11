@@ -15,8 +15,8 @@ from fontTools import subset as ftsubset
 from fontTools.ttLib import TTFont
 from PIL import Image, ImageOps, ImageFilter
 
-USER = "singhhimanshu2901"
-NAME = "Himanshu Singh"
+USER = "aviral017"
+NAME = "Aviral"
 ROOT = Path(__file__).resolve().parent
 OUT = ROOT / "cards"
 FONTS = ROOT / "fonts"
