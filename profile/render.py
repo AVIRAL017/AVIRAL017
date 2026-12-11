@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Himanshu Singh — GitHub profile README cards.
+Aviral — GitHub profile README cards.
 
 Every card is a standalone animated SVG (CSS keyframes + SMIL, fonts embedded
 as subset WOFF data URIs) so it plays inside GitHub's <img> sandbox.
@@ -15,7 +15,7 @@ from fontTools import subset as ftsubset
 from fontTools.ttLib import TTFont
 from PIL import Image, ImageOps, ImageFilter
 
-USER = "aviral017"
+USER = "AVIRAL017"
 NAME = "Aviral"
 ROOT = Path(__file__).resolve().parent
 OUT = ROOT / "cards"
@@ -188,8 +188,8 @@ def load_stats():
             p = .55 + .3 * math.sin(k / 38) + (.12 if d.weekday() < 5 else -.25)
             days.append((d.isoformat(), (rnd.randint(1, 5) + (rnd.randint(0, 16) if rnd.random() < .22 else 0)) if rnd.random() < p else 0))
         tot = sum(c for _, c in days[-365:])
-        langs = [("Python", 8e5, "#3572A5"), ("TypeScript", 6e5, "#3178c6"), ("JavaScript", 5e5, "#f1e05a"),
-                 ("Java", 4e5, "#b07219"), ("HTML", 2e5, "#e34c26")]
+        langs = [("Python", 8e5, "#3572A5"), ("C++", 6e5, "#f34b7d"), ("JavaScript", 4e5, "#f1e05a"),
+                 ("HTML", 2e5, "#e34c26"), ("SQL", 1.5e5, "#e38c00")]
         return dict(days=days, total=tot, commits=int(tot * .82), prs=20, issues=10, repos=15, stars=25, followers=30,
                     contributed=5, years=2, langs=langs, sample=True)
 
@@ -296,7 +296,7 @@ def header(st):
         lvl = 0 if v == 0 else min(5, 1 + int(v / mx * 4.999))
         halo += (f'<g transform="rotate({a:.2f} {cx} {cy})"><rect class="bar" x="{cx + R + 20}" y="{cy - 4}" width="{8 + 30 * v / mx:.1f}" height="8" rx="3" '
                  f'fill="{HEAT[lvl] if lvl else "#2A2D32"}" style="animation-delay:{.6 + k * .02:.2f}s"/></g>')
-    orbit_icons = ["openjdk", "python", "javascript", "react", "nodedotjs", "mongodb", "mysql", "googlegemini"]
+    orbit_icons = ["python", "fastapi", "langchain", "javascript", "mysql", "docker", "git", "googlegemini"]
     RO = R + 82
     orb = ""
     for k, slug in enumerate(orbit_icons):
@@ -324,7 +324,7 @@ def header(st):
         f'<circle cx="{sx:.0f}" cy="{sy:.0f}" r="12" stroke="{TANG}" stroke-width="3"/><circle cx="{sx:.0f}" cy="{sy:.0f}" r="4" fill="{TANG}" class="breathe"/></g>'
     )
     x0 = 610
-    roles = ["AI & ML Engineer · Full Stack Dev", "Building AI-Powered Products", "Solving DSA Problems with Java", "B.Tech CSE (AI & ML), class of ’28"]
+    roles = ["AI & ML Engineer · Deep Learning", "Building Agentic AI & CV Systems", "Solving DSA with C++ & Python", "B.Tech CSE (AI & ML), PSIT Kanpur"]
     TD, n = 14, len(roles)
     per = 100 / n
     typing, css_type = "", ""
@@ -343,7 +343,7 @@ def header(st):
     right = (f'<text x="{x0}" y="132" class="m rise" font-size="15" fill="{MUTE}">~/github <tspan fill="{SAGE}">$</tspan> whoami</text>'
              f'<text x="{x0 - 3}" y="212" class="b rise" font-weight="800" font-size="70" letter-spacing="-2.5" fill="{TEXT}" style="animation-delay:.15s">{NAME}</text>'
              + typing)
-    chips = [("pin", "Kanpur, India"), ("cap", "Pranveer Singh Institute of Technology (PSIT)"), ("bolt", "Exploring: ML · RAG · SaaS · Automation")]
+    chips = [("pin", "Kanpur, India"), ("cap", "Pranveer Singh Institute of Technology (PSIT)"), ("bolt", "Exploring: Deep Learning · Agentic AI · RAG · CV")]
     y = 322
     for k, (ic, t) in enumerate(chips):
         if ic == "pin":
@@ -381,13 +381,13 @@ def about(avatar_src):
     W, H = 1280, 600
     msgs = [
         ("in", "Hey! Quick intro?"),
-        ("out", "Hi, I’m Himanshu — B.Tech CSE (AI & ML) student at PSIT Kanpur."),
+        ("out", "Hi, I’m Aviral — B.Tech CSE (AI & ML) student at PSIT Kanpur."),
         ("in", "What do you build?"),
-        ("out", "AI-powered products, SaaS platforms, automation workflows & full-stack web apps."),
+        ("out", "Deep learning pipelines, computer vision models, agentic AI workflows & web apps."),
         ("in", "Tech you reach for?"),
-        ("out", "Java · Python · JavaScript · TypeScript · React · Vite · Node.js · Express · MongoDB"),
+        ("out", "Python · C++ · PyTorch · LangChain · LangGraph · FastAPI · PostgreSQL · Streamlit"),
         ("in", "And right now?"),
-        ("out", "Strengthening DSA in Java while exploring ML, RAG, XAI & scalable AI startups."),
+        ("out", "Building ORCA-Vision & sharpening DSA in C++ and Python on LeetCode."),
     ]
     D = 22
     body = card(W, H)
@@ -395,7 +395,7 @@ def about(avatar_src):
              f'<clipPath id="av"><circle cx="58" cy="39" r="22"/></clipPath><image href="{avatar_src}" xlink:href="{avatar_src}" x="36" y="17" width="44" height="44" clip-path="url(#av)"/>'
              f'<circle cx="76" cy="56" r="6" fill="{SAGE}" stroke="{BG2}" stroke-width="3"/>'
              f'<text x="96" y="36" class="b" font-weight="700" font-size="18" fill="{TEXT}">{NAME}</text>'
-             f'<text x="96" y="57" class="m" font-size="12" fill="{SAGE}">online · building AI-powered products</text>'
+             f'<text x="96" y="57" class="m" font-size="12" fill="{SAGE}">online · building AI &amp; ML systems</text>'
              f'<text x="{W - 32}" y="45" text-anchor="end" class="m" font-size="12" fill="{DIM}">ABOUT ME</text>')
     css = ""
     y = 112
@@ -434,8 +434,8 @@ def about(avatar_src):
 
 # ─────────── 03 · TECH STACK on spinning 3D rings ───────────
 RINGS = [
-    ("LANGUAGES & FRONTEND", ["openjdk", "python", "javascript", "typescript", "html5", "css", "react", "vite"], 1),
-    ("BACKEND & DATABASES", ["nodedotjs", "express", "fastapi", "mongodb", "mysql"], -1),
+    ("LANGUAGES & WEB", ["python", "openjdk", "javascript", "html5", "css", "react", "vite"], 1),
+    ("BACKEND & DATABASES", ["fastapi", "nodedotjs", "express", "mysql", "mongodb"], -1),
     ("AI / ML · TOOLS · AUTOMATION", ["googlegemini", "langchain", "ollama", "docker", "git", "github", "githubactions"], 1),
 ]
 
@@ -816,16 +816,16 @@ def achievements(achs, sample):
            "@keyframes spin{0%,90%,100%{transform:scaleX(1)}93%{transform:scaleX(-1)}96%{transform:scaleX(1)}}")
     doc("09-achievements.svg", W, H, body, css, fonts=("b7", "mo"))
 
-# ─────────── 10 · COMPETITIVE PROGRAMMING (3 platforms, without GFG) ───────────
+
+# ─────────── 10 · COMPETITIVE PROGRAMMING (2 platforms: LeetCode & HackerRank) ───────────
 def coding():
     W, H = 1280, 300
     P = [
-        ("leetcode", "LeetCode", "450+", "problems solved", .55, TANG),
-        ("codechef", "CodeChef", "300+", "problems solved", .62, BLUSH),
-        ("hackerrank", "HackerRank", "3-star", "Himanshu2901", .60, BUTTER),
+        ("leetcode", "LeetCode", "265+", "AVIRAL_17 · problems solved", .55, TANG),
+        ("hackerrank", "HackerRank", "Active", "aviralrajput17 · C++ & Python", .65, BUTTER),
     ]
-    body = card(W, H, "Competitive Programming", "LEETCODE · CODECHEF · HACKERRANK")
-    w = (W - 64 - 2 * 16) / 3
+    body = card(W, H, "Competitive Programming", "LEETCODE · HACKERRANK")
+    w = (W - 64 - 16) / 2
     for k, (slug, name, num, lab, fr, col) in enumerate(P):
         x = 32 + k * (w + 16)
         body += (f'<defs><linearGradient id="cc{k}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="{shade(col, 1.15)}"/><stop offset="1" stop-color="{col}"/></linearGradient>'
@@ -844,14 +844,14 @@ def coding():
     css = ".hover{animation:hover 5s ease-in-out infinite}@keyframes hover{50%{transform:translateY(-5px)}}"
     doc("10-coding.svg", W, H, body, css, fonts=("b7", "b8", "mo"))
 
-# ─────────── 11 · PINNED PROJECT CARDS ───────────
+
+# ─────────── 11 · PINNED PROJECT CARDS (5 repos) ───────────
 REPOS = [
-    ("LandSafe-AI", "Python-based AI project — click to explore architecture, code, and documentation on GitHub.", "Python", "#3572A5", ["python", "googlegemini", "git"], TANG),
-    ("LeafLens", "Offline-first, multilingual AI crop disease diagnosis & agronomist support with AI vision and Gemini chat.", "TypeScript", "#3178c6", ["typescript", "react", "googlegemini", "vite"], SAGE),
-    ("OmniSurv-AI", "Multimodal intelligent CCTV forensic & event intelligence system powered by AI and computer vision.", "Python", "#3572A5", ["python", "googlegemini", "ollama", "docker"], BUTTER),
-    ("RecoverAI", "Intelligent revenue recovery agent for failed payments, recovery prediction, and automated workflows.", "JavaScript", "#f1e05a", ["javascript", "nodedotjs", "react", "express"], BLUSH),
-    ("VarshaRakshak", "AI/ML early warning and inundation prediction system built for Smart India Hackathon 2026 (SIH 2026).", "TypeScript", "#3178c6", ["typescript", "react", "python", "vite"], TANG),
-    ("VeriShield", "Automated fake social media profile detector combining metadata analysis, NLP, and multimodal LLM reasoning.", "Python", "#3572A5", ["python", "googlegemini", "langchain", "fastapi"], SAGE),
+    ("RAKSHAK-MAIN", "Predictive emergency-response system for forecasting ambulance hotspots using FastAPI, Scikit-learn & PostgreSQL.", "Python", "#3572A5", ["python", "fastapi", "git"], TANG),
+    ("ORCA-Vision", "Marine ecosystem intelligence combining U-Net hazard prediction, ConvLSTM SST forecasting & multi-agent AI.", "Python", "#3572A5", ["python", "langchain", "googlegemini"], SAGE),
+    ("Perigee", "Explore architecture, implementation, and documentation for Perigee on GitHub.", "Python", "#3572A5", ["python", "git"], BUTTER),
+    ("Aerion", "Explore architecture, implementation, and documentation for Aerion on GitHub.", "Python", "#3572A5", ["python", "git"], BLUSH),
+    ("Hazard_AI", "AI-powered hazard analysis and prediction system — explore code and architecture on GitHub.", "Python", "#3572A5", ["python", "googlegemini", "git"], TANG),
 ]
 
 
@@ -889,14 +889,12 @@ def repos():
         doc(f"11-repo-{i + 1}.svg", W, H, body, css, fonts=("b5", "b8", "mo"))
 
 
-# ─────────── 12 · CONNECT buttons + footer ───────────
+# ─────────── 12 · CONNECT buttons + footer (5 links) ───────────
 LINKS = [
     ("gmail", "Email"),
     ("linkedin", "LinkedIn"),
     ("github", "GitHub"),
     ("leetcode", "LeetCode"),
-    ("codechef", "CodeChef"),
-    ("geeksforgeeks", "GFG"),
     ("hackerrank", "HackerRank"),
 ]
 
